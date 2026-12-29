@@ -1022,3 +1022,4 @@ a.ref:hover { text-decoration-color: currentColor; }
 .video-embed { margin: 1.25rem 0; }
 .video-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .video-embed figcaption { font-size: .9em; margin-top: .35rem; }
+.video-embed--vertical iframe { aspect-ratio: 9 / 16; max-width: 22rem; margin-inline: auto; }
