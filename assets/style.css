@@ -1015,3 +1015,10 @@ a.ref:hover { text-decoration-color: currentColor; }
   height: auto;
   border: 1px solid var(--rule);
 }
+
+.presentation video { display: block; width: 100%; max-width: 22rem; height: auto; margin: 0 0 .5rem; }
+.bio-photo { margin: 1rem 0; }
+.bio-photo img { display: block; width: 100%; max-width: 20rem; height: auto; }
+.video-embed { margin: 1.25rem 0; }
+.video-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.video-embed figcaption { font-size: .9em; margin-top: .35rem; }
