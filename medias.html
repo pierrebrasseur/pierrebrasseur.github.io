@@ -83,6 +83,16 @@
 
   <p class="note">Fiche du livre, avec résumé et couverture&#8239;: <a href="publications/2026-onlyfans-le-capitalisme-du-desir.html"><em>OnlyFans, le capitalisme du désir</em></a> (Textuel, 2026).</p>
 
+  <nav class="filtres-medias" aria-label="Filtrer par type">
+    <button type="button" aria-pressed="true" data-filtre="tous">Tous</button>
+    <button type="button" aria-pressed="false" data-filtre="presse">Presse</button>
+    <button type="button" aria-pressed="false" data-filtre="radio">Radio</button>
+    <button type="button" aria-pressed="false" data-filtre="video">Vidéo</button>
+    <button type="button" aria-pressed="false" data-filtre="podcast">Podcast</button>
+    <button type="button" aria-pressed="false" data-filtre="web">Web</button>
+    <button type="button" aria-pressed="false" data-filtre="rencontre">Rencontre</button>
+    <button type="button" aria-pressed="false" data-filtre="tribune">Tribune</button>
+  </nav>
   <section aria-labelledby="extraits">
     <h2 id="extraits">Extraits vidéo</h2>
     <p class="note">Lecteurs intégrés de YouTube, sans reprise des extraits&#8239;: la lecture se fait sur la plateforme de l'émission.</p>
@@ -339,5 +349,33 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script>
+(function () {
+  var boutons = document.querySelectorAll('.filtres-medias button');
+  var items = document.querySelectorAll('main li');
+  items.forEach(function (li) {
+    var tag = li.querySelector('.tag');
+    if (!tag) return;
+    li.dataset.type = tag.textContent.trim().toLowerCase().replace('é', 'e');
+  });
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filtre;
+      boutons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      items.forEach(function (li) {
+        if (!li.dataset.type) return;
+        li.hidden = !(f === 'tous' || li.dataset.type === f);
+      });
+      document.querySelectorAll('main h2[id^="annee-"]').forEach(function (h) {
+        var liste = h.nextElementSibling;
+        var visibles = liste && liste.tagName === 'UL' ? liste.querySelectorAll('li:not([hidden])').length : 0;
+        h.hidden = visibles === 0 && f !== 'tous';
+        if (liste && liste.tagName === 'UL') liste.hidden = h.hidden;
+      });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
